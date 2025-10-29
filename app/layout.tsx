@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Parkinsans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { AuthProvider } from "@/components/auth/auth-provider";
+import { RoleBasedLayout } from "@/components/layouts/role-based-layout";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,9 +21,9 @@ const parkinsans = Parkinsans({
 });
 
 export const metadata: Metadata = {
-  title: "Codeguide Starter Fullstack",
+  title: "ISP Management System",
   description:
-    "A modern Next.js starter with TypeScript, TailwindCSS, shadcn/ui, Better Auth, and Drizzle ORM",
+    "Modern ISP management system with billing, customer management, network monitoring, and automated service provisioning",
 };
 
 export default function RootLayout({
@@ -40,7 +42,11 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <AuthProvider>
+            <RoleBasedLayout>
+              {children}
+            </RoleBasedLayout>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>

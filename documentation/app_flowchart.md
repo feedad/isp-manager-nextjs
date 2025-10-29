@@ -1,14 +1,11 @@
 flowchart TD
-  Start[Landing Page]
-  SignUpPage[Sign Up Page]
-  SignInPage[Sign In Page]
-  AuthAPI[Authentication API Endpoint]
-  DashboardPage[Dashboard Page]
-  Start -->|Select Sign Up| SignUpPage
-  Start -->|Select Sign In| SignInPage
-  SignUpPage -->|Submit Credentials| AuthAPI
-  SignInPage -->|Submit Credentials| AuthAPI
-  AuthAPI -->|Success| DashboardPage
-  AuthAPI -->|Error| SignUpPage
-  AuthAPI -->|Error| SignInPage
-  DashboardPage -->|Click Logout| Start
+  User[User Interfaces] --> WebApp[Nextjs Web App]
+  WebApp --> API[API Routes]
+  API --> DB[PostgreSQL Database]
+  API --> Queue[Redis Queue]
+  Queue --> Worker[Background Worker]
+  Worker --> DB[PostgreSQL Database]
+  Worker --> Network[Network Services]
+  Worker --> Bot[WhatsApp Bot]
+  Bot --> WhatsAppAPI[WhatsApp API]
+  Bot --> Queue[Redis Queue]

@@ -1,117 +1,206 @@
-# Codeguide Starter Fullstack
+# ISP Management System
 
-A modern web application starter template built with Next.js 15, featuring authentication, database integration, and dark mode support.
+A comprehensive ISP management system built with Next.js 15, featuring billing automation, customer management, network monitoring, and multi-role access control.
 
-## Tech Stack
+## 🚀 Key Features
+
+- **📱 Multi-Role Portal System**: Admin, Technician, and Customer portals
+- **💰 Advanced Billing Engine**: 3 billing cycles (Profile, Fixed, Monthly) with automated invoicing
+- **💳 Payment Gateway Integration**: Tripay and Duitku payment gateway support
+- **🔧 Service Management**: Automated service isolation and reconnection
+- **🎫 Hotspot System**: QR code voucher generation and management
+- **📊 Network Monitoring**: Device monitoring via SNMP
+- **🎫 Support System**: Ticket management with priority handling
+- **⚡ Background Jobs**: BullMQ + Redis for automated tasks
+- **🔒 Multi-Tenancy Ready**: Multi-ISP support with data isolation
+- **📱 Modern UI**: Responsive design with dark mode support
+
+## 🛠 Tech Stack
 
 - **Framework:** [Next.js 15](https://nextjs.org/) (App Router with Turbopack)
 - **Language:** TypeScript
-- **Authentication:** [Better Auth](https://better-auth.com/)
-- **Database:** [Drizzle ORM](https://orm.drizzle.team/) with PostgreSQL
+- **Database:** [PostgreSQL](https://www.postgresql.org/) with [Drizzle ORM](https://orm.drizzle.team/)
+- **Authentication:** [Better Auth](https://better-auth.com/) with RBAC
+- **Background Jobs:** [BullMQ](https://bullmq.io/) + [Redis](https://redis.io/)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **UI Components:** [shadcn/ui](https://ui.shadcn.com/) (New York style)
-- **Theme System:** [next-themes](https://github.com/pacocoursey/next-themes)
+- **UI Components:** [shadcn/ui](https://ui.shadcn.com/)
+- **Payment Gateways:** [Tripay](https://tripay.co.id/), [Duitku](https://duitku.net/)
+- **Charts:** [Recharts](https://recharts.org/)
 - **Icons:** [Lucide React](https://lucide.dev/)
 
-## Prerequisites
+## 📋 Prerequisites
 
-Before you begin, ensure you have the following:
-- Node.js 18+ installed
-- Docker and Docker Compose (for database setup)
-- Generated project documents from [CodeGuide](https://codeguide.dev/) for best development experience
+- **Node.js 18+** (recommended 20+)
+- **PostgreSQL 14+**
+- **Redis 6+**
+- **npm or yarn** package manager
+- **Git** version control
 
-## Getting Started
+## 🚀 Quick Start
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd codeguide-starter-fullstack
-   ```
+### 1. Clone and Install Dependencies
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   # or
-   yarn install
-   # or
-   pnpm install
-   ```
-
-3. **Environment Variables Setup**
-   - Copy the `.env.example` file to `.env`:
-     ```bash
-     cp .env.example .env
-     ```
-   - The default values work with Docker setup, modify as needed
-
-4. **Start the development server**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   # or
-   pnpm dev
-   ```
-
-5. **Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.**
-
-## Configuration
-
-### Option 1: Docker Setup (Recommended)
-1. **Start PostgreSQL with Docker:**
-   ```bash
-   npm run db:up
-   ```
-   This starts PostgreSQL in a Docker container with default credentials.
-
-2. **Push database schema:**
-   ```bash
-   npm run db:push
-   ```
-
-### Option 2: Local Database Setup
-1. Create a PostgreSQL database locally
-2. Update your environment variables in `.env`:
-   ```env
-   DATABASE_URL=postgresql://username:password@localhost:5432/database_name
-   POSTGRES_DB=your_database_name
-   POSTGRES_USER=your_username
-   POSTGRES_PASSWORD=your_password
-   ```
-3. Run database migrations:
-   ```bash
-   npm run db:push
-   ```
-
-## Environment Variables
-
-Create a `.env` file in the root directory with the following variables:
-
-```env
-# Database Configuration (defaults work with Docker)
-DATABASE_URL=postgresql://postgres:postgres@localhost:5433/postgres
-POSTGRES_DB=postgres
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
-
-# Authentication
-BETTER_AUTH_SECRET=your_secret_key_here
-BETTER_AUTH_URL=http://localhost:3000
-NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
+```bash
+git clone <repository-url>
+cd isp-manager-nextjs
+npm install
 ```
 
-## Features
+### 2. Environment Configuration
 
-- 🔐 Authentication with Better Auth (email/password)
-- 🗄️ PostgreSQL Database with Drizzle ORM
-- 🎨 40+ shadcn/ui components (New York style)
-- 🌙 Dark mode with system preference detection
-- 🚀 App Router with Server Components and Turbopack
-- 📱 Responsive design with TailwindCSS v4
-- 🎯 Type-safe database operations
-- 🔒 Modern authentication patterns
-- 🐳 Full Docker support with multi-stage builds
-- 🚀 Production-ready deployment configuration
+Copy the environment example file:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and configure the following:
+
+```env
+# Database Configuration
+DATABASE_URL=postgresql://username:password@localhost:5432/isp_management
+
+# Authentication
+BETTER_AUTH_SECRET=your_super_secret_key_here_minimum_32_characters
+BETTER_AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
+
+# Payment Gateway Configuration (Optional)
+TRIPAY_API_KEY=your_tripay_api_key
+TRIPAY_PRIVATE_KEY=your_tripay_private_key
+TRIPAY_MERCHANT_CODE=your_merchant_code
+
+DUITKU_API_KEY=your_duitku_api_key
+DUITKU_MERCHANT_CODE=your_merchant_code
+DUITKU_SIGNATURE_KEY=your_duitku_signature_key
+
+# Redis Configuration (for background jobs)
+REDIS_URL=redis://localhost:6379
+
+# Application Configuration
+APP_NAME=ISP Management System
+APP_URL=http://localhost:3000
+DEFAULT_CURRENCY=IDR
+DEFAULT_TIMEZONE=Asia/Jakarta
+```
+
+### 3. Database Setup
+
+Option A: Using Docker (Recommended for development)
+
+```bash
+# Start PostgreSQL database
+docker compose up postgres -d
+
+# Run database migrations
+npm run db:migrate
+
+# Seed the database with sample data
+npm run db:seed
+```
+
+Option B: Manual PostgreSQL Setup
+
+1. Create PostgreSQL database:
+   ```sql
+   CREATE DATABASE isp_management;
+   ```
+
+2. Run migrations:
+   ```bash
+   npm run db:migrate
+   ```
+
+3. Seed the database:
+   ```bash
+   npm run db:seed
+   ```
+
+### 4. Start the Development Server
+
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:3000`.
+
+### 5. Login with Default Credentials
+
+After seeding, you can use these credentials:
+
+- **Admin**: `admin@demo-isp.com` / `admin123`
+- **Technician**: `tech@demo-isp.com` / `tech123`
+- **Customer**: `ahmad.wijaya@email.com` / `customer123`
+
+## 💡 Core Features
+
+### 📊 Billing System
+- **3 Billing Cycles**:
+  - **Profile Cycle**: Based on service activation date + period
+  - **Fixed Cycle**: Same day each month
+  - **Monthly Cycle**: 20th of each following month
+- **Automated Invoice Generation**: Daily background job processing
+- **Payment Gateway Integration**: Tripay and Duitku with webhooks
+- **Service Isolation**: Automatic suspension for overdue payments
+- **Tax Configuration**: Flexible tax settings per billing profile
+- **Prorated Billing**: For service changes and mid-cycle adjustments
+
+### 👥 Multi-Role Portal System
+- **Admin Portal**:
+  - Customer and service management
+  - Billing configuration and reporting
+  - System monitoring and settings
+  - Package management
+- **Technician Portal**:
+  - Ticket assignment and management
+  - Network device monitoring
+  - Hotspot voucher generation
+  - Customer support tools
+- **Customer Portal**:
+  - Self-service billing and payments
+  - Service status monitoring
+  - Support ticket creation
+  - Account management
+
+### 🔧 Service Management
+- **Automated Provisioning**: Service activation and deactivation
+- **Service Isolation**: Move customers to isolation package when overdue
+- **Reconnection Logic**: Flexible reconnection from isolation date or payment date
+- **Mikrotik Integration**: PPPoE user management via API
+- **Multi-NAS Support**: Support for multiple network devices
+
+### 📱 Hotspot System
+- **QR Code Vouchers**: Generate scannable vouchers
+- **Multiple Packages**: Different hotspot packages and pricing
+- **Automatic Expiration**: Time-based voucher expiration
+- **Usage Tracking**: Monitor voucher usage and availability
+
+### 🎫 Support System
+- **Ticket Management**: Create, assign, and track support tickets
+- **Priority Levels**: Urgent, High, Medium, Low priority handling
+- **Status Tracking**: Open, In Progress, Resolved, Closed
+- **Customer Communication**: Built-in messaging system
+- **Performance Metrics**: Resolution time tracking
+
+### ⚡ Background Jobs
+- **BullMQ + Redis**: Reliable job processing system
+- **Automated Tasks**: Invoice generation, overdue detection, reminders
+- **Webhook Processing**: Real-time payment status updates
+- **Health Monitoring**: System and device health checks
+- **Job Scheduling**: Cron-based recurring jobs
+
+### 🔒 Security & Multi-Tenancy
+- **Role-Based Access Control (RBAC)**: Granular permission system
+- **Audit Logging**: Track all system changes and user actions
+- **Multi-ISP Support**: Data isolation for multiple ISP instances
+- **Secure Authentication**: Better Auth with session management
+- **Input Validation**: Zod schema validation for all inputs
+
+### 📈 Network Monitoring
+- **SNMP Monitoring**: Device health and performance tracking
+- **Device Management**: OLT, routers, switches, access points
+- **Status Alerts**: Real-time notifications for device issues
+- **Network Topology**: Visual representation of network infrastructure
 
 ## Project Structure
 
